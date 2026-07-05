@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SentryShield — Support</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1f2430; background: #eef1f6; }
+    .hero { background: linear-gradient(135deg, #2563eb, #1e40af); color: #fff; padding: 64px 24px; text-align: center; }
+    .hero .logo { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; opacity: 0.85; }
+    .hero h1 { margin: 6px 0 8px; font-size: 34px; }
+    .hero p { margin: 0; opacity: 0.9; }
+    main { max-width: 720px; margin: -32px auto 60px; background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    h2 { font-size: 20px; margin-top: 0; }
+    p.lead { color: #4b5563; line-height: 1.6; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .chip { border: 1px solid #cdd2db; background: #f8fafc; border-radius: 999px; padding: 9px 15px; font-size: 14px; cursor: pointer; transition: all .12s ease; }
+    .chip:hover { border-color: #2563eb; color: #2563eb; }
+    .chip.miss { border-style: dashed; }
+    .note { font-size: 13px; color: #6b7280; margin-top: 18px; }
+    code { background: #eef1f6; padding: 1px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="logo">🛡 SentryShield</div>
+    <h1>Antivirus &amp; Online Security</h1>
+    <p>Protection for your Windows and Mac devices</p>
+  </div>
+
+  <main>
+    <h2>Need help? Ask our support assistant</h2>
+    <p class="lead">
+      The chat bubble in the bottom-right answers questions using <strong>only</strong>
+      our documentation — setup, features, subscriptions, troubleshooting and the
+      FAQ. If the answer isn't in the docs, it says so instead of making something up.
+    </p>
+
+    <p><strong>Try one of these:</strong></p>
+    <div class="chips" id="chips">
+      <button class="chip" data-q="How do I install SentryShield?">How do I install it?</button>
+      <button class="chip" data-q="Can I use SentryShield on a Mac?">Can I use it on a Mac?</button>
+      <button class="chip" data-q="How do I turn off auto-renewal?">Turn off auto-renewal</button>
+      <button class="chip" data-q="A safe file was put in quarantine, what do I do?">A safe file got quarantined</button>
+      <button class="chip miss" data-q="Do you sell branded T-shirts?">Do you sell T-shirts? (not in docs)</button>
+    </div>
+
+    <p class="note">
+      The last question (dashed) isn't covered by the docs — watch the bot answer
+      <em>"I don't know based on the available documentation."</em> instead of guessing.
+      That grounding is the whole point of the RAG approach.
+    </p>
+  </main>
+
+    <script src="/widget/widget.js" data-api="" data-color="#2563eb" data-title="SentryShield Support"></script>
+  <script>
+    document.getElementById("chips").addEventListener("click", function (e) {
+      var q = e.target && e.target.getAttribute("data-q");
+      if (q && window.FaqWidget) window.FaqWidget.ask(q);
+    });
+  </script>
+</body>
+</html>
